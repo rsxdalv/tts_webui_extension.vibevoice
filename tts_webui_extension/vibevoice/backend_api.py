@@ -35,7 +35,7 @@ class VibeVoiceDemo:
         model_path: str,
         device: str = "cuda",
         inference_steps: int = 5,
-        attn_implementation="flash_attention_2",
+        attn_implementation="sdpa",
     ):
         """Initialize the VibeVoice demo with model loading."""
         self.model_path = model_path
@@ -150,8 +150,13 @@ class VibeVoiceDemo:
         speaker_4: str = None,
         cfg_scale: float = 1.3,
         inference_steps: int = 10,
+        attn_implementation: str = None,
     ) -> Iterator[tuple]:
         try:
+            # Reload the model if a different attention implementation is requested
+            if attn_implementation and attn_implementation != self.attn_implementation:
+                self.attn_implementation = attn_implementation
+                self.model = None
             if not hasattr(self, "model") or self.model is None:
                 self.load_model()
 
