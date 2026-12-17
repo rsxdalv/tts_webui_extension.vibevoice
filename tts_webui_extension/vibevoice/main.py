@@ -85,9 +85,9 @@ def create_demo_interface(_instance: "VibeVoiceDemo"):
 
                 attn_implementation = gr.Dropdown(
                     choices=["sdpa", "flash_attention_2"],
-                    value="flash_attention_2",
+                    value="sdpa",
                     label="Attention Implementation",
-                    visible=False,
+                    info="sdpa works on all GPUs. flash_attention_2 needs an Ampere or newer GPU (not Turing).",
                 )
 
             gr.Markdown("### 🎵 **Download voices (required, restart after download)**")
@@ -251,6 +251,7 @@ Or paste text directly and it will auto-assign speakers.""",
             speakers = speakers_and_params[:4]  # First 4 are speaker selections
             cfg_scale = speakers_and_params[4]  # CFG scale
             inference_steps = speakers_and_params[5]  # Inference steps
+            attn_implementation = speakers_and_params[6]  # Attention implementation
 
             # Clear outputs and reset visibility at start
             yield None, gr.update(
@@ -278,6 +279,7 @@ Or paste text directly and it will auto-assign speakers.""",
                 speaker_4=speakers[3],
                 cfg_scale=cfg_scale,
                 inference_steps=inference_steps,
+                attn_implementation=attn_implementation,
             ):
                 final_log = log
 
@@ -342,7 +344,7 @@ Or paste text directly and it will auto-assign speakers.""",
         queue=False,
     ).then(
         fn=generate_podcast_wrapper,
-        inputs=[num_speakers, script_input] + speaker_selections + [cfg_scale] + [inference_steps],
+        inputs=[num_speakers, script_input] + speaker_selections + [cfg_scale, inference_steps, attn_implementation],
         outputs=[
             audio_output,
             complete_audio_output,
