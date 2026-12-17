@@ -461,6 +461,9 @@ def vibevoice_ui():
 
 
 def extension__tts_generation_webui():
+    from .openai_api_adapter import register
+
+    register()
     vibevoice_ui()
 
     return {
