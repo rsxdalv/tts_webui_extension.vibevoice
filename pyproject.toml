@@ -27,3 +27,5 @@ Homepage = "https://github.com/rsxdalv/tts_webui_extension.vibevoice"
 [tool.setuptools.packages.find]
 # This will find all namespace packages automatically
 namespaces = true
+# realtime/ is a separate package with its own pyproject.toml; it is not part of this one
+include = ["tts_webui_extension*"]

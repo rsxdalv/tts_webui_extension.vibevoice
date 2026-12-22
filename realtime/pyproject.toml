@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts_webui_extension.vibevoice_realtime"
+version = "0.1.0"
+description = "Microsoft VibeVoice-Realtime 0.5B (one speaker, English, preset voices) for TTS WebUI, run in its own venv."
+readme = "README.md"
+authors = [{name = "rsxdalv"}]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+# Microsoft's own package (MIT): it has the streaming model class, which the fork the VibeVoice extension uses has not.
+# It is not on PyPI, and its streamingtts extra pins transformers 4.51.3, so this needs a venv of its own. Its name,
+# "vibevoice", is the same as the fork's: the two cannot share a venv. The commit is the one infer.py takes the voice
+# presets from (CODE_REVISION); change both together.
+dependencies = [
+    "vibevoice[streamingtts] @ git+https://github.com/microsoft/VibeVoice@16fb2cb1217c9934a886e1948ffb06120caa2df5",
+    "gradio",
+    "tts_webui_extension.openai_tts_api>=1.3.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/rsxdalv/tts_webui_extension.vibevoice/tree/main/realtime"
+
+[tool.setuptools.packages.find]
+include = ["tts_webui_extension*"]
+namespaces = true

@@ -6,6 +6,10 @@ A template extension for TTS Generation WebUI.
 
 This is a template extension. Replace this content with your extension's description.
 
+## VibeVoice-Realtime 0.5B
+
+The small one-speaker model is a separate package in [realtime/](realtime/), installed into its own venv.
+
 ## Installation
 
 ```bash
